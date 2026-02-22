@@ -1,0 +1,54 @@
+{{#section "styles"}}
+<style>
+    .tech-badge { color: #1a73e8; font-weight: bold; font-size: 0.85em; }
+    .soft-badge { color: #70757a; font-style: italic; font-size: 0.85em; }
+</style>
+{{/section}}
+
+<section>
+    <h2>Brief Summary</h2>
+    <p>{{summary}}</p>
+
+    {{#if internship}}
+        <div class="status-alert">
+            <strong>Note:</strong> I am currently looking for internship for summer 2026.
+        </div>
+    {{/if}}
+
+    {{#unless portfolio}}
+        <small><p>**Portfolio in working progress**</p></small>
+    {{/unless}}
+</section>
+
+<section>
+    <h2>Skills / Certifications</h2>
+    <ul>
+        {{#each skills}}
+        <li>
+            {{this.name}}
+            {{#if this.technical}}
+                <span class="tech-badge">[Technical]</span>
+            {{else}}
+                <span class="soft-badge">[Soft Skill]</span>
+            {{/if}}
+        </li>
+        {{/each}}
+    </ul>
+</section>
+
+<section>
+    <h2>Experience</h2>
+    {{#each experiences}}
+        <div style="margin-bottom: 20px;">
+            <h3 style="margin-bottom: 0;">{{this.role}}</h3>
+            <small>{{this.duration}}</small>
+            <ul>
+                {{#each this.highlights}}
+                <li>
+                    {{this}}
+                </li>
+                {{/each}}
+            </ul>
+        </div>
+    {{/each}}
+</section>
